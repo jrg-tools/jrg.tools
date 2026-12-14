@@ -40,8 +40,9 @@
 							<a
 								href={resolve('/admin')}
 								class="rounded-full px-3 py-1.5 text-sm font-semibold text-zinc-600 transition hover:bg-zinc-200/60 dark:text-zinc-300 dark:hover:bg-zinc-800/60"
-								>Admin</a
 							>
+								Admin
+							</a>
 						{/if}
 						<UserButton />
 					</div>
