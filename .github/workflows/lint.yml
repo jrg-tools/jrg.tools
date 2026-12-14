@@ -1,0 +1,42 @@
+name: Lint
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    name: Autofix and lint
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # lets the autofix step push to PR branches (Dependabot's included)
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The branch itself rather than the merge commit, so the autofix can be pushed back.
+          ref: ${{ github.head_ref }}
+
+      # pnpm's version comes from `packageManager` in package.json.
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Same-repo PRs only: forks can't be pushed to with this token, so they just get the lint check.
+      - name: Autofix formatting and lint
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          pnpm run format
+          pnpm exec eslint . --fix || true # what --fix can't fix is reported by the lint step below
+          if ! git diff --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -am 'style: autofix formatting and lint'
+            git push
+          fi
+
+      - run: pnpm run lint
