@@ -117,22 +117,25 @@
 						stroke-linejoin="round"
 						role="img"
 						aria-label="Hardware"
-						><title>Hardware</title><rect x="4" y="4" width="16" height="16" rx="2" /><rect
+					>
+						<title>Hardware</title><rect x="4" y="4" width="16" height="16" rx="2" /><rect
 							x="9"
 							y="9"
 							width="6"
 							height="6"
 							rx="1"
-						/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2" /></svg
-					>
+						/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2" />
+					</svg>
 				{/if}
 				{project.name}
 				{#if project.featured}<span class="text-yellow-500" title="Favorite">★</span>{/if}
 				{#if project.ai}
 					<span
 						class="rounded-full bg-yellow-500/15 px-1.5 py-px text-[10px] font-bold tracking-wider text-yellow-600 dark:text-yellow-500"
-						title="Self-hosted AI">AI</span
+						title="Self-hosted AI"
 					>
+						AI
+					</span>
 				{/if}
 			</a>
 		{/each}
@@ -208,8 +211,9 @@
 									{#each events as event (event)}
 										<span
 											class="rounded-lg border border-zinc-200 bg-white px-2.5 py-1 dark:border-zinc-800 dark:bg-zinc-900"
-											>{event}</span
 										>
+											{event}
+										</span>
 									{/each}
 								</div>
 							</div>
@@ -219,8 +223,9 @@
 								{#each ['A', 'J', 'M'] as who (who)}
 									<span
 										class="grid h-7 w-7 place-items-center rounded-full bg-zinc-200 text-xs font-bold ring-2 ring-zinc-50 dark:bg-zinc-800 dark:ring-zinc-950"
-										>{who}</span
 									>
+										{who}
+									</span>
 								{/each}
 							</div>
 							<div class="h-2 flex-1 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
@@ -265,8 +270,10 @@
 								<span
 									class="rounded-full border px-2.5 py-1 {i === 0
 										? 'border-yellow-500 text-yellow-600 dark:text-yellow-400'
-										: 'border-zinc-200 text-zinc-500 dark:border-zinc-800'}">{film}</span
+										: 'border-zinc-200 text-zinc-500 dark:border-zinc-800'}"
 								>
+									{film}
+								</span>
 							{/each}
 						</div>
 					</div>
@@ -313,9 +320,9 @@
 								<span class="h-1.5 w-1.5 rounded-full bg-yellow-500"></span>X4 CONNECTED
 							</span>
 							<p class="text-zinc-500">480 × 800 · 24-bit BMP</p>
-							<span class="inline-block rounded-md bg-yellow-500 px-2.5 py-1.5 text-zinc-950"
-								>SEND TO DEVICE</span
-							>
+							<span class="inline-block rounded-md bg-yellow-500 px-2.5 py-1.5 text-zinc-950">
+								SEND TO DEVICE
+							</span>
 						</div>
 					</div>
 				{:else if project.art === 'tree'}

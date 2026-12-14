@@ -57,8 +57,10 @@
 					if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
 					e.preventDefault();
 					move(i, e.key === 'ArrowUp' ? i - 1 : i + 1);
-				}}>⠿</button
+				}}
 			>
+				⠿
+			</button>
 			<div class="min-w-0 flex-1">{@render row(item)}</div>
 		</li>
 	{/each}
