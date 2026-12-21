@@ -44,8 +44,9 @@
 			href="{resolve('/admin')}{key === 'projects' ? '' : `?tab=${key}`}"
 			aria-current={tab === key ? 'page' : undefined}
 			class="rounded-md px-3 py-2 text-sm font-semibold text-zinc-500 transition-colors duration-300 hover:text-black aria-[current=page]:bg-yellow-500/15 aria-[current=page]:text-yellow-600 dark:hover:text-white dark:aria-[current=page]:text-yellow-500"
-			>{label}</a
 		>
+			{label}
+		</a>
 	{/each}
 </nav>
 
@@ -69,13 +70,16 @@
 			</label>
 			<button
 				class="w-full rounded-full bg-yellow-400 px-6 py-2.5 font-semibold text-zinc-950 transition hover:bg-yellow-300 sm:w-auto"
-				>Save header</button
 			>
+				Save header
+			</button>
 			{#if form?.headerSaved}
 				<span
 					class="mt-2 block text-sm font-semibold text-emerald-600 sm:mt-0 sm:ml-3 sm:inline"
-					role="status">Saved.</span
+					role="status"
 				>
+					Saved.
+				</span>
 			{/if}
 		</form>
 	</section>
@@ -220,14 +224,16 @@
 					<div class="flex gap-3 pt-2">
 						<button
 							class="flex-1 rounded-full bg-yellow-400 px-6 py-2.5 font-semibold text-zinc-950 transition hover:bg-yellow-300 sm:flex-none"
-							>Save</button
 						>
+							Save
+						</button>
 						{#if p}
 							<a
 								href={resolve('/admin')}
 								class="rounded-full px-5 py-2.5 font-semibold text-zinc-500 hover:bg-zinc-200/60 dark:hover:bg-zinc-800/60"
-								>Cancel</a
 							>
+								Cancel
+							</a>
 						{/if}
 					</div>
 				</form>
@@ -280,11 +286,13 @@
 	>
 		<div class="min-w-0 flex-1">
 			<p class="truncate font-semibold">
-				{project.name}{#if project.featured}<span class="ml-1 text-yellow-500">★</span
-					>{/if}{#if project.ai}<span
+				{project.name}{#if project.featured}<span class="ml-1 text-yellow-500">
+						★
+					</span>{/if}{#if project.ai}<span
 						class="ml-2 rounded-full bg-yellow-500/15 px-1.5 py-px text-[10px] font-bold tracking-wider text-yellow-600 dark:text-yellow-500"
-						>AI</span
-					>{/if}
+					>
+						AI
+					</span>{/if}
 			</p>
 			<p class="truncate text-xs text-zinc-500">{project.year} · {project.tagline}</p>
 		</div>
@@ -292,13 +300,15 @@
 			<a
 				href="{resolve('/')}#{project.id}"
 				class="rounded-full px-3 py-2 text-sm font-semibold hover:bg-zinc-200/60 sm:py-1 dark:hover:bg-zinc-800/60"
-				>View</a
 			>
+				View
+			</a>
 			<a
 				href="{resolve('/admin')}?edit={project.id}"
 				class="rounded-full px-3 py-2 text-sm font-semibold hover:bg-zinc-200/60 sm:py-1 dark:hover:bg-zinc-800/60"
-				>Edit</a
 			>
+				Edit
+			</a>
 			<form
 				method="POST"
 				action="?/delete"
@@ -309,8 +319,9 @@
 				<input type="hidden" name="id" value={project.id} />
 				<button
 					class="rounded-full px-3 py-2 text-sm font-semibold text-red-600 hover:bg-red-500/10 sm:py-1"
-					>Delete</button
 				>
+					Delete
+				</button>
 			</form>
 		</div>
 	</div>
@@ -328,13 +339,14 @@
 		<div class="min-w-0 flex-1">
 			<p class="text-xs font-semibold tracking-widest text-yellow-500 uppercase">
 				{label({ kind: 'web', ...project, year: project?.year || new Date().getFullYear() })}
-				{#if project?.art}<span class="text-zinc-400 normal-case">· {project.art} drawing</span
-					>{/if}
+				{#if project?.art}<span class="text-zinc-400 normal-case">
+						· {project.art} drawing
+					</span>{/if}
 			</p>
 			<p class="mt-1 truncate text-lg font-bold">
-				{project?.name || 'New project'}{#if project?.featured}<span class="ml-1 text-yellow-500"
-						>★</span
-					>{/if}
+				{project?.name || 'New project'}{#if project?.featured}<span class="ml-1 text-yellow-500">
+						★
+					</span>{/if}
 			</p>
 			{#if project?.tagline}<p class="truncate text-sm font-medium text-zinc-500">
 					{project.tagline}
@@ -347,8 +359,9 @@
 					{#each project.stack as item (item)}
 						<span
 							class="rounded-md bg-zinc-100 px-1.5 py-0.5 text-[11px] font-semibold text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400"
-							>{item}</span
 						>
+							{item}
+						</span>
 					{/each}
 					{#if project.features.length}
 						<span class="text-[11px] text-zinc-500">{project.features.length} features</span>
